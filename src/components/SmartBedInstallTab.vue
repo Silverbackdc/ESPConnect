@@ -114,6 +114,7 @@ const MANUFACTURERS: SmartBedManufacturer[] = [
   { slug: 'linak_abl', label: 'LINAK ABL (analogue bridge)', binName: 'Linak_ABLBed' },
   { slug: 'ics3', label: 'Ilcon ICS3 (RJ50 handset port)', binName: 'ICS3Bed' },
   { slug: 'linak_cb6', label: 'LINAK CB6 (relay handset, RJ50)', binName: 'Linak_CB6Bed' },
+  { slug: 'suta', label: 'SUTA (TrueMotion)', binName: 'SUTABed' },
 ];
 
 const VERSION_LIST_LIMIT = 15;
