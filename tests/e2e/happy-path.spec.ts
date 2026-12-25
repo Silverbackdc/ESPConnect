@@ -159,3 +159,16 @@ test('Session log updates', async ({ page }) => {
   await page.getByText('Session Log', { exact: true }).click();
   await expect(page.locator('.log-output')).toContainText('ESPConnect');
 });
+
+test('A ?bed= link selects that bed, and an unknown one selects nothing', async ({ page }) => {
+  const select = page.getByTestId('smartbed-manufacturer-select');
+
+  await page.goto('/?e2e=1&bed=richmat_hjc9');
+  await expect(select).toContainText('Richmat HJC9');
+
+  for (const query of ['&bed=nope', '&bed=Richmat_HJC9', '&bed=', '']) {
+    await page.goto('/?e2e=1' + query);
+    await expect(select).toBeVisible();
+    await expect(select).not.toContainText(/Richmat|TiMotion/);
+  }
+});

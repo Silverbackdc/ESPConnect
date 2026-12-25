@@ -147,7 +147,11 @@ const manufacturerItems = MANUFACTURERS;
 // stable channel customer devices receive. Both the version list and the
 // firmware download path are prefixed with this (see loadVersions / install).
 const channel = ref<'stable' | 'beta'>('stable');
-const selectedManufacturer = ref<string | null>(null);
+// The installer page links here with ?bed=<slug>. An unknown slug selects nothing, so staff still have to choose.
+const linkedBed = new URLSearchParams(window.location.search).get('bed');
+const selectedManufacturer = ref<string | null>(
+  MANUFACTURERS.find(entry => entry.slug === linkedBed)?.slug ?? null,
+);
 const selectedVersion = ref<string | null>(null);
 const selectedAction = ref<SmartBedInstallAction>('erase');
 const versions = ref<string[]>([]);
